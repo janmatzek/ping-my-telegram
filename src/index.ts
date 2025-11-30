@@ -1,4 +1,4 @@
-import { Elysia, t } from "elysia";
+import { Elysia, status, t } from "elysia";
 import { cors } from "@elysiajs/cors";
 import { sendMessage } from "./messaging.ts";
 
@@ -12,6 +12,7 @@ function getAllowedOrigins(): string[] {
 
 const app = new Elysia()
   .use(cors({ origin: getAllowedOrigins() }))
+  .get("/", () => "{status: 'OK'}")
   .post("/contact-form", async ({body, set}) => {
     set.status = 202
     
@@ -34,6 +35,7 @@ const app = new Elysia()
         return `Failed to send message: ${error}`;
     }
   }, {
+    cors: true,
     body: t.Object({
       email: t.String(),
       message: t.String()
