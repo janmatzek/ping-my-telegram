@@ -1,16 +1,14 @@
 {
   "name": "ping-my-telegram",
   "module": "index.ts",
-  "type": "module",
-  "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "prettier": "^3.8.3",
+    "wrangler": "^4.85.0"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
-  "dependencies": {
-    "@elysiajs/cors": "^1.4.0",
-    "elysia": "^1.4.16"
-  }
+  "private": true,
+  "type": "module"
 }

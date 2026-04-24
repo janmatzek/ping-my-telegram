@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ping-my-telegram",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-24",
+
+  "workers_dev": false,
+
+  "routes": [
+    {
+      "pattern": "janmatzek.com/*",
+      "zone_name": "janmatzek.com"
+    }
+  ]
+}
